@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
-INK, PANEL, LINE, CY, VI, BONE, DIM = "#070b14", "#0c1526", "#173250", "#2ef2e0", "#9b6bff", "#dff3f2", "#6f8aa6"
+INK, PANEL, LINE, CY, VI, BONE, DIM, GOLD = "#070b14", "#0c1526", "#173250", "#2ef2e0", "#9b6bff", "#dff3f2", "#8aa3bd", "#ffc83d"
 OWNER = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GITHUB_REPOSITORY_OWNER", "mukul-srv")
 
 
@@ -19,15 +19,10 @@ def api(path):
 
 def collect():
     repos = [r for r in api(f"/users/{OWNER}/repos?per_page=100&type=owner") if not r["fork"]]  # shortcut: first 100 repos, paginate past that
-    langs = {}
-    for r in repos:
-        for k, v in api(f"/repos/{OWNER}/{r['name']}/languages").items():
-            langs[k] = langs.get(k, 0) + v
     return {
         "repos": len(repos),
         "stars": sum(r["stargazers_count"] for r in repos),
         "followers": api(f"/users/{OWNER}")["followers"],
-        "langs": sorted(langs.items(), key=lambda kv: -kv[1]),
     }
 
 
@@ -71,7 +66,7 @@ def radar(cx, cy, R, items):
         else:
             edge += rect
     g = ""
-    for k in (0.33, 0.66, 1):
+    for k in (1 / 3, 2 / 3, 1):
         g += '<polygon fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (LINE, " ".join(f"{cx+R*k*math.cos(a):.0f},{cy+R*k*math.sin(a):.0f}" for a in ang))
     for a in ang:
         g += f'<line stroke="{LINE}" stroke-width="2" x1="{cx}" y1="{cy}" x2="{cx+R*math.cos(a):.0f}" y2="{cy+R*math.sin(a):.0f}"/>'
@@ -79,69 +74,78 @@ def radar(cx, cy, R, items):
     for (name, _), a in zip(items, ang):
         lx, ly = cx + (R + 18) * math.cos(a), cy + (R + 18) * math.sin(a) + 4
         anchor = "middle" if abs(math.cos(a)) < .3 else ("start" if math.cos(a) > 0 else "end")
-        lab += f'<text class="x" x="{lx:.0f}" y="{ly:.0f}" font-size="13" fill="{BONE}" text-anchor="{anchor}">{esc(name)}</text>'
+        lab += f'<text class="j" x="{lx:.0f}" y="{ly:.0f}" font-size="19" fill="{BONE}" text-anchor="{anchor}">{esc(name)}</text>'
     dots = "".join(f'<rect x="{px-3:.0f}" y="{py-3:.0f}" width="6" height="6" fill="{BONE}"/>' for px, py in pts)
     return f'<g>{g}</g><g class="pulse"><g fill="{CY}" opacity=".28">{fill}</g><g fill="{CY}">{edge}</g>{dots}</g>{lab}'
 
 
-def bars(x, y, langs, total):
-    out, top = "", langs[:5]
-    shown = [v / total * 100 for _, v in top]
-    for i, ((name, _), pct) in enumerate(zip(top, shown)):
-        yy = y + i * 36
-        out += f'<text class="x" x="{x}" y="{yy}" font-size="15" fill="{BONE}">{esc(name)}</text>'
-        out += f'<text class="x" x="{x+420}" y="{yy}" font-size="15" fill="{CY if i == 0 else BONE}" text-anchor="end">{pct:.1f}%</text>'
-        filled = max(1, round(pct / 100 * 24))
-        for s in range(24):
-            on = s < filled
-            col = (CY if i == 0 else VI) if on else LINE
-            anim = f' class="seg" style="animation-delay:{(i*24+s)*18}ms"' if on else ""
-            out += f'<rect{anim} x="{x+s*17.5:.1f}" y="{yy+10}" width="13" height="10" fill="{col}"/>'
+SHORT = {"orchestration": "ORCHESTRATION", "harness": "HARNESS", "structured": "STRUCTURED", "ondevice": "ON-DEVICE", "testing": "EVALS", "shipping": "SHIPPING"}
+RANK_COL = {"S": GOLD, "A": CY, "B": VI, "C": BONE, "D": DIM, "E": DIM}
+
+
+def rows(x, y0, stats):
+    out = ""
+    for i, st in enumerate(stats):
+        y = y0 + i * 56
+        col = RANK_COL.get(st["rank"], DIM)
+        out += f'<rect x="{x}" y="{y}" width="38" height="38" fill="{LINE}"/><rect x="{x+4}" y="{y+4}" width="30" height="30" fill="{PANEL}" stroke="{col}" stroke-width="2"/>'
+        out += f'<text class="p" x="{x+19}" y="{y+26}" font-size="14" fill="{col}" text-anchor="middle">{esc(st["rank"])}</text>'
+        out += f'<text class="j" x="{x+52}" y="{y+16}" font-size="22" fill="{BONE}">{esc(st["label"])}</text>'
+        out += f'<text class="p" x="{x+436}" y="{y+16}" font-size="14" fill="{col}" text-anchor="end">{st["score"]}</text>'
+        filled = round(st["score"] / 100 * 22)
+        for s_ in range(22):
+            on = s_ < filled
+            anim = f' class="seg" style="animation-delay:{(i*22+s_)*14}ms"' if on else ""
+            out += f'<rect{anim} x="{x+52+s_*18}" y="{y+22}" width="14" height="8" fill="{col if on else LINE}"/>'
+        out += f'<text class="j" x="{x+52}" y="{y+48}" font-size="17" fill="{DIM}">{esc(st["evidence"])}</text>'
     return out
 
 
-def counters(items):
+def counters(items, y):
     out = ""
     for i, (label, val) in enumerate(items):
         x = 40 + i * 232
-        out += f'<text class="p" x="{x}" y="292" font-size="20" fill="{CY}">{esc(val)}</text><text class="x" x="{x}" y="314" font-size="13" fill="{DIM}" letter-spacing="1">{esc(label)}</text>'
+        out += f'<text class="p" x="{x}" y="{y}" font-size="20" fill="{CY}">{esc(val)}</text><text class="j" x="{x}" y="{y+24}" font-size="17" fill="{DIM}">{esc(label)}</text>'
         if i:
-            out += f'<rect x="{x-24}" y="272" width="4" height="52" fill="{LINE}"/>'
+            out += f'<rect x="{x-24}" y="{y-24}" width="4" height="52" fill="{LINE}"/>'
     return out
 
 
-def build(d):
-    langs = d["langs"] or [("NONE", 1)]
-    total = sum(v for _, v in langs)
-    top = langs[:6]
-    top = top + [("-", 0)] * (3 - len(top)) if len(top) < 3 else top
-    mx = max(v for _, v in top) or 1
-    items = [(n, max(.2, (v / mx) ** .35) if v else .2) for n, v in top]  # sqrt is too flat for 1-lang-dominant repos
-    chars = "".join(sorted({ch for ch in "".join(n for n, _ in top) + "0123456789.%-:[]/ UPDATEDSTAPUBLICEOWRFLNGHYCBMVIQ" if ch}))
+def build(d, sk):
+    stats = sk["stats"]
+    items = [(SHORT.get(s["key"], s["label"]), max(.08, (s["score"] - 40) / 60)) for s in stats]  # radar scale 40-100
     css = lambda fam, f: f"@font-face{{font-family:'{fam}';src:url(data:font/woff;base64,{base64.b64encode((HERE/'fonts'/f).read_bytes()).decode()}) format('woff')}}"
-    style = (css("Press", "press.woff") + css("Pixelify", "pixelify.woff") +
-             ".p{font-family:'Press',monospace}.x{font-family:'Pixelify',monospace}"
+    style = (css("Press", "press.woff") + css("Jersey", "jersey.woff") +
+             ".p{font-family:'Press',monospace}.j{font-family:'Jersey',monospace}"
              ".seg{animation:pop .4s steps(3) both}@keyframes pop{from{opacity:0}to{opacity:1}}"
              ".pulse{animation:pl 3.2s steps(4) infinite alternate}@keyframes pl{from{opacity:.78}to{opacity:1}}"
              "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
-    today = datetime.date.today().isoformat()
+    H = 520
     body = (
-        f'<rect width="1000" height="340" fill="{INK}"/>'
-        f'<rect x="12" y="12" width="976" height="316" fill="{PANEL}"/>{frame(8, 8, 984, 324, CY)}'
-        f'<text class="p" x="40" y="46" font-size="12" fill="{CY}">[ LANGUAGE RADAR ]</text>'
-        f'<text class="p" x="530" y="46" font-size="12" fill="{VI}">[ TOP SKILLS ]</text>'
-        f'<text class="x" x="960" y="46" font-size="12" fill="{DIM}" text-anchor="end">UPDATED {today}</text>'
-        f'<rect x="496" y="62" width="4" height="190" fill="{LINE}"/><rect x="24" y="258" width="952" height="4" fill="{LINE}"/>'
-        f'{radar(250, 152, 64, items)}{bars(530, 90, langs, total)}'
-        f'{counters([("PUBLIC REPOS", d["repos"]), ("STARS", d["stars"]), ("FOLLOWERS", d["followers"]), ("LANGUAGES", len(d["langs"]))])}'
+        f'<rect width="1000" height="{H}" fill="{INK}"/>'
+        f'<rect x="12" y="12" width="976" height="{H-24}" fill="{PANEL}"/>{frame(8, 8, 984, H - 16, CY)}'
+        f'<text class="p" x="40" y="50" font-size="14" fill="{CY}">[ SKILL ASSESSMENT ]</text>'
+        f'<text class="p" x="960" y="50" font-size="14" fill="{VI}" text-anchor="end">TOTAL {sk["total_points"]}/{sk["max_points"]} · RANK {esc(sk["overall_rank"])}</text>'
+        f'<rect x="24" y="64" width="952" height="4" fill="{LINE}"/><rect x="494" y="84" width="4" height="330" fill="{LINE}"/>'
+        f'{radar(250, 240, 118, items)}'
+        f'<text class="j" x="250" y="408" font-size="17" fill="{DIM}" text-anchor="middle">radar scale 40 to 100</text>'
+        f'{rows(520, 86, stats)}'
+        f'<rect x="24" y="428" width="952" height="4" fill="{LINE}"/>'
+        f'{counters([("PUBLIC REPOS", d["repos"]), ("STARS", d["stars"]), ("FOLLOWERS", d["followers"])], 464)}'
+        f'<text class="j" x="960" y="470" font-size="17" fill="{DIM}" text-anchor="end">assessed by {esc(sk["assessed_by"])} from repo evidence · {esc(sk["assessed_on"])}</text>'
+        f'<text class="j" x="960" y="492" font-size="17" fill="{DIM}" text-anchor="end">scores are my honest estimate, not a test</text>'
     )
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" shape-rendering="crispEdges" role="img" '
-            f'aria-label="GitHub stats: {esc(d["repos"])} public repos, {esc(d["stars"])} stars, {esc(d["followers"])} followers, top language {esc(langs[0][0])}.">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 {H}" width="1000" height="{H}" shape-rendering="crispEdges" role="img" '
+            f'aria-label="Skill assessment by {esc(sk["assessed_by"])}: total {sk["total_points"]} of {sk["max_points"]}, overall rank {esc(sk["overall_rank"])}. '
+            + "; ".join(f'{esc(s["label"])} {s["score"]} rank {esc(s["rank"])}' for s in stats)
+            + f'. {esc(d["repos"])} public repos, {esc(d["stars"])} stars, {esc(d["followers"])} followers.">'
             f'<style>{style}</style>{body}</svg>')
 
 
 if __name__ == "__main__":
     assert esc("<&>") == "&lt;&amp;&gt;"
+    sk = json.loads((HERE / "skills.json").read_text(encoding="utf-8"))
+    assert sk["total_points"] == sum(s["score"] for s in sk["stats"]), "total_points must equal the sum of scores"
     out = Path(os.environ.get("OUT_DIR", "dist")); out.mkdir(parents=True, exist_ok=True)
-    (out / "stats.svg").write_text(build(collect()), encoding="utf-8")
+    (out / "stats.svg").write_text(build(collect(), sk), encoding="utf-8")
     print("wrote", out / "stats.svg")

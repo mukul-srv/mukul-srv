@@ -1,0 +1,16 @@
+{
+  "assessed_by": "Claude",
+  "assessed_on": "2026-12-06",
+  "rubric": "50 = competent student project, 65 = solid with proof, 70+ = production-quality with tests and CI, 85+ = rare, strong proof. Only code found in the owner's repos counts. README claims alone do not.",
+  "stats": [
+    {"key": "orchestration", "label": "AI ORCHESTRATION", "score": 66, "rank": "B", "evidence": "4-engine AI router with fallback; 11-agent skill pipeline"},
+    {"key": "harness", "label": "AGENT HARNESS", "score": 70, "rank": "B", "evidence": "Maverloom: 11 agents, 15 gated phases, CLI, CI; own hooks"},
+    {"key": "structured", "label": "STRUCTURED AI OUTPUT", "score": 72, "rank": "B", "evidence": "JSON repair + number-grounding guard; 40-case holdout eval"},
+    {"key": "ondevice", "label": "ON-DEVICE & VOICE AI", "score": 66, "rank": "B", "evidence": "Gemini Nano + Apple Foundation Models plugins; not device-tested"},
+    {"key": "testing", "label": "EVALS & TESTING", "score": 80, "rank": "A", "evidence": "204 unit + 33 e2e (Zubaan); 140 test files + semgrep (Edifeye)"},
+    {"key": "shipping", "label": "PRODUCT SHIPPING", "score": 68, "rank": "B", "evidence": "Zubaan live on Vercel, Docker, APK + iOS in CI; Edifeye not live"}
+  ],
+  "total_points": 422,
+  "max_points": 600,
+  "overall_rank": "B"
+}
