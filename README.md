@@ -26,7 +26,7 @@ I build software where AI, product and interface meet. I'm a final-year computer
 
 ## Skill assessment
 
-<img src="https://raw.githubusercontent.com/mukul-srv/mukul-srv/output/stats.svg" width="100%" alt="Skill assessment by Claude from repo evidence: AI orchestration 66, agent harness 70, structured AI output 72, on-device and voice AI 66, evals and testing 80, product shipping 68. Total 422 of 600, rank B. Repository, star and follower counts update daily." />
+<img src="https://raw.githubusercontent.com/mukul-srv/mukul-srv/output/stats.svg" width="100%" alt="Skill assessment by Claude from repo evidence: AI orchestration 74, agent harness 76, structured AI output 73, on-device and voice AI 66, evals and testing 84, product shipping 68. Total 441 of 600. Repository, star and follower counts update daily." />
 
 ## Quest log
 
