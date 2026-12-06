@@ -1,31 +1,35 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Mukul Srivastava. Computer science undergraduate working on agentic AI, full-stack software and interfaces. Open to roles, India or remote." />
+<img src="./assets/pix/banner.svg" width="100%" alt="Mukul Srivastava. A pixel-art night skyline with a grinning ghost cat wrapped in cyan cursed energy. Agentic AI, full-stack, interfaces. Open to roles." />
+
+[Email](mailto:msrivastavamukul@gmail.com) · [Portfolio](https://mukulsrv.dev) · [LinkedIn](https://www.linkedin.com/in/mukulsrv) · [X](https://x.com/mukulverse)
 
 </div>
 
-I build software where AI, product and interface meet. I'm a final-year computer science student, and I'm looking for roles that fit this mix.
+I build software where AI, product and interface meet. I'm a final-year computer science student looking for roles that fit this mix. My work is below, one gate at a time.
 
-## Selected work
+<img src="./assets/pix/status.svg" width="100%" alt="Status window. Name: Mukul Srivastava. Class: builder. Level: final-year CS. Technique: agentic sorcery. Origin: India. Strongest areas: agentic AI, full-stack and interfaces, then backend and mobile. Open to roles, India or remote." />
 
-<a href="https://github.com/mukul-srv/zubaan"><img src="./assets/project-1.svg" width="100%" alt="Zubaan, live. A worker and an employer agree on a job by talking; Zubaan turns it into terms, seals both yeses and keeps the account. 14 Indian languages, on-device AI first, works offline, Android and iOS builds on every CI run. TypeScript, React, Vite, Capacitor, Docker." /></a>
+## Gates cleared
 
-<img src="./assets/project-2.svg" width="100%" alt="Edifeye, in beta prep, private repository. Floor plans in, measurable furnished 3D models out; every dimension traces to source geometry or user input. Python, FastAPI, Three.js, DXF geometry." />
+<a href="https://github.com/mukul-srv/zubaan"><img src="./assets/pix/gate-1.svg" width="100%" alt="Gate 01, Zubaan, live, public repository. A worker and an employer agree on a job by talking; Zubaan turns it into terms, seals each person's yes and keeps the account. 14 Indian languages, on-device AI first, works offline, Android and iOS builds on every CI run. TypeScript, React, Vite, Capacitor, Docker." /></a>
 
-<img src="./assets/project-3.svg" width="100%" alt="Maverloom, an agent skill, private repository. A design skill for coding agents that learns your taste from your own references. Agent Skills, Claude Code, GSAP, three.js." />
+<img src="./assets/pix/gate-2.svg" width="100%" alt="Gate 02, Edifeye, in progress, private repository. Floor plans in, measurable furnished 3D models out; every dimension traces to source geometry or user input. Python, FastAPI, Three.js, DXF geometry." />
+
+<img src="./assets/pix/gate-3.svg" width="100%" alt="Gate 03, Maverloom, forged, private repository. A design skill for coding agents that learns your taste from your own references. Agent Skills, Claude Code, GSAP, three.js." />
 
 **More public code:** [Cognito](https://github.com/mukul-srv/Cognito), an AI student learning platform · [Mora](https://github.com/mukul-srv/Mora), a local-first memory system · [pinterest-board-downloader](https://github.com/mukul-srv/pinterest-board-downloader), a Chrome/Edge extension · [python-tools](https://github.com/mukul-srv/python-tools)
 
-## Skills
+## Cursed techniques
 
-| | |
-| --- | --- |
-| **AI & agents** | LLM applications, prompt engineering, RAG, NLP, computer vision, MCP, tool calling, multi-agent workflows, n8n |
-| **Frontend** | React, Next.js, Vite, Tailwind CSS, JavaScript, HTML/CSS |
-| **Backend & APIs** | Python, FastAPI, Node.js, Express, REST |
-| **Data & delivery** | PostgreSQL, MongoDB, Pinecone, pgvector, Docker, Linux, Clerk, Capacitor |
-| **Languages** | C/C++, Python, Java, JavaScript, SQL |
+<img src="./assets/pix/techniques.svg" width="100%" alt="Skills. AI and agents: LLM applications, prompt engineering, RAG, NLP, computer vision, MCP, tool calling, multi-agent workflows, n8n. Frontend: React, Next.js, Vite, Tailwind CSS, JavaScript, HTML/CSS. Backend and APIs: Python, FastAPI, Node.js, Express, REST. Data and delivery: PostgreSQL, MongoDB, Pinecone, pgvector, Docker, Linux, Clerk, Capacitor. Languages: C/C++, Python, Java, JavaScript, SQL." />
 
-## Contact
+## Stats
 
-[Email](mailto:msrivastavamukul@gmail.com) · [Portfolio](https://mukulsrv.dev) · [LinkedIn](https://www.linkedin.com/in/mukulsrv) · [X](https://x.com/mukulverse)
+<img src="https://raw.githubusercontent.com/mukul-srv/mukul-srv/output/stats.svg" width="100%" alt="Language radar and bars from my public repositories, with repository, star and follower counts. Updated daily." />
+
+## Quest log
+
+<img src="./assets/pix/quest.svg" width="100%" alt="Quest log. Prepare Edifeye for a free public beta, in progress. Keep Zubaan live and improving, ongoing. Find a team that builds things that matter, active." />
+
+<a href="mailto:msrivastavamukul@gmail.com"><img src="./assets/pix/summon.svg" width="100%" alt="The gate is open. Got a problem worth solving? Send a message to msrivastavamukul@gmail.com." /></a>
