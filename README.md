@@ -24,9 +24,9 @@ I build software where AI, product and interface meet. I'm a final-year computer
 
 <img src="./assets/pix/techniques.svg" width="100%" alt="Skills. AI and agents: LLM applications, prompt engineering, RAG, NLP, computer vision, MCP, tool calling, multi-agent workflows, n8n. Frontend: React, Next.js, Vite, Tailwind CSS, JavaScript, HTML/CSS. Backend and APIs: Python, FastAPI, Node.js, Express, REST. Data and delivery: PostgreSQL, MongoDB, Pinecone, pgvector, Docker, Linux, Clerk, Capacitor. Languages: C/C++, Python, Java, JavaScript, SQL." />
 
-## Stats
+## Skill assessment
 
-<img src="https://raw.githubusercontent.com/mukul-srv/mukul-srv/output/stats.svg" width="100%" alt="Language radar and bars from my public repositories, with repository, star and follower counts. Updated daily." />
+<img src="https://raw.githubusercontent.com/mukul-srv/mukul-srv/output/stats.svg" width="100%" alt="Skill assessment by Claude from repo evidence: AI orchestration 66, agent harness 70, structured AI output 72, on-device and voice AI 66, evals and testing 80, product shipping 68. Total 422 of 600, rank B. Repository, star and follower counts update daily." />
 
 ## Quest log
 
