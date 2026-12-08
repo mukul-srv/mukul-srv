@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="./assets/pix/banner-m.svg" /><img src="./assets/pix/banner.svg" width="100%" alt="Mukul Srivastava. A pixel-art night skyline with a grinning ghost cat wrapped in cyan cursed energy. Agentic AI, full-stack, interfaces. Open to roles." /></picture>
+<picture><source media="(max-width: 600px)" srcset="./assets/pix/banner-m.svg" /><img src="./assets/pix/banner.svg" width="100%" alt="Mukul Srivastava. A pixel-art night skyline with Nyxie, a grinning cat on a skateboard. Agentic AI, full-stack, interfaces. Open to roles." /></picture>
 
 [Email](mailto:msrivastavamukul@gmail.com) · [Portfolio](https://mukulsrv.dev) · [LinkedIn](https://www.linkedin.com/in/mukulsrv) · [X](https://x.com/mukulverse)
 
